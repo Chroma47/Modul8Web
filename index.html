@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NEO ADMIN | CourseFlow Dashboard</title>
+    <!-- Bootstrap 5 + Icons + Google Fonts (Inter) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: #0a0f1c;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        /* modern glassmorphism + gradient */
+        .wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+        /* SIDEBAR - cool dark gradient with neon accents */
+        .sidebar {
+            min-width: 280px;
+            max-width: 280px;
+            background: linear-gradient(145deg, #0f172a 0%, #0b0f1c 100%);
+            backdrop-filter: blur(2px);
+            border-right: 1px solid rgba(56, 189, 248, 0.15);
+            transition: all 0.25s ease;
+            position: relative;
+            z-index: 10;
+        }
+        .sidebar .list-group-item {
+            background: transparent;
+            border: none;
+            color: #cbd5e6;
+            font-weight: 500;
+            padding: 14px 20px;
+            margin: 6px 12px;
+            border-radius: 18px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+        }
+        .sidebar .list-group-item i {
+            width: 28px;
+            margin-right: 14px;
+            font-size: 1.2rem;
+            color: #38bdf8;
+        }
+        .sidebar .list-group-item:hover {
+            background: linear-gradient(95deg, rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.1));
+            color: white;
+            transform: translateX(4px);
+        }
+        .sidebar .list-group-item.active-custom {
+            background: linear-gradient(95deg, #2563eb, #7c3aed);
+            color: white;
+            box-shadow: 0 8px 18px -6px #2563eb60;
+        }
+        .sidebar .list-group-item.active-custom i {
+            color: white;
+        }
+        .badge-side {
+            background: #f97316;
+            color: white;
+            border-radius: 40px;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            box-shadow: 0 0 6px rgba(249,115,22,0.5);
+        }
+        /* MAIN CONTENT */
+        .content {
+            flex: 1;
+            padding: 24px 32px;
+            background: radial-gradient(circle at 10% 20%, rgba(15, 23, 42, 0.9), #0a0f1c);
+        }
+        /* navbar glass */
+        .navbar-custom {
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 10px 24px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.3);
+            margin-bottom: 32px;
+        }
+        .navbar-custom .nav-link, .navbar-custom .navbar-brand {
+            color: #f1f5f9;
+            font-weight: 500;
+        }
+        .navbar-custom .nav-link:hover {
+            color: #38bdf8;
+        }
+        /* cards fresh gradient */
+        .card-stats {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 28px;
+            padding: 1.2rem;
+            transition: all 0.2s ease;
+            color: #e2e8f0;
+            box-shadow: 0 15px 35px -12px rgba(0,0,0,0.5);
+        }
+        .card-stats:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+        .form-section {
+            background: rgba(18, 25, 45, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 24px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.2);
+        }
+        .form-section h5, .form-section h4 {
+            color: #facc15;
+            letter-spacing: -0.3px;
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #2563eb, #7c3aed);
+            border: none;
+            border-radius: 40px;
+            padding: 8px 24px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(95deg, #3b82f6, #8b5cf6);
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px #3b82f670;
+        }
+        .btn-outline-primary {
+            border-color: #38bdf8;
+            color: #38bdf8;
+            border-radius: 40px;
+        }
+        .btn-outline-primary:hover {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+        .table {
+            color: #e2e8f0;
+            border-color: #334155;
+        }
+        .table-light {
+            background: #1e293b;
+            color: #facc15;
+        }
+        .table-hover > tbody > tr:hover {
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+        .dropdown-menu {
+            background: #1e293b;
+            border: 1px solid #38bdf8;
+            border-radius: 20px;
+        }
+        .dropdown-item {
+            color: #cbd5e6;
+        }
+        .dropdown-item:hover {
+            background: #2d3a5e;
+            color: white;
+        }
+        .modal-content {
+            background: #0f172a;
+            border-radius: 32px;
+            border: 1px solid #38bdf8;
+            color: #e2e8f0;
+        }
+        .modal-header {
+            border-bottom-color: #334155;
+        }
+        .form-control, .form-select, .input-group-text {
+            background: #0a0f1c;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 20px;
+        }
+        .form-control:focus {
+            background: #111827;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px #38bdf830;
+        }
+        .input-group-text {
+            background: #1e293b;
+            border-radius: 20px 0 0 20px;
+        }
+        footer {
+            color: #7e8a98;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .badge.bg-success {
+            background: linear-gradient(145deg, #10b981, #059669);
+        }
+        .badge.bg-warning {
+            background: linear-gradient(145deg, #f59e0b, #b45309);
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- SIDEBAR with gradient, icons, badge notifications -->
+    <aside class="sidebar">
+        <div class="p-4 pt-5">
+            <div class="d-flex align-items-center gap-2">
+                <i class="fas fa-bolt fa-2x text-warning" style="filter: drop-shadow(0 0 4px #facc15);"></i>
+                <h3 class="text-white fw-bold mb-0" style="letter-spacing:-0.5px;">Flow<span class="text-primary">LMS</span></h3>
+            </div>
+            <hr class="bg-secondary opacity-25 my-3">
+        </div>
+        <div class="list-group list-group-flush">
+            <a href="#" class="list-group-item active-custom" id="side-dash"><i class="fas fa-tachometer-alt"></i> Dashboard <span class="badge bg-primary rounded-pill badge-side">9+</span></a>
+            <a href="#" class="list-group-item"><i class="fas fa-play-circle"></i> Active Courses <span class="badge bg-success rounded-pill badge-side">12</span></a>
+            <a href="#" class="list-group-item"><i class="fas fa-tasks"></i> Assignments <span class="badge bg-warning rounded-pill badge-side">8</span></a>
+            <a href="#" class="list-group-item"><i class="fas fa-comments"></i> Discussions <span class="badge bg-info rounded-pill badge-side">5</span></a>
+            <a href="#" class="list-group-item"><i class="fas fa-question-circle"></i> Help Center <span class="badge bg-secondary rounded-pill badge-side">2</span></a>
+        </div>
+        <div class="mt-auto p-4 small text-secondary">
+            <i class="fas fa-crown text-warning"></i> v3.0 · Neo Dashboard
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        <!-- NAVBAR with brand, search, dropdown -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid px-2">
+                <a class="navbar-brand fw-bold" href="#"><i class="fas fa-graduation-cap me-2 text-info"></i>Edu<span class="text-warning">Spark</span></a>
+                <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#neoNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="neoNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2">
+                        <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Students</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Reports</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Settings</a></li>
+                    </ul>
+                    <!-- Search form in navbar (input group with icon) -->
+                    <form class="d-flex me-3" role="search">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0"><i class="fas fa-search text-info"></i></span>
+                            <input class="form-control border-start-0" type="search" placeholder="Search courses, students..." style="border-radius: 0 30px 30px 0;">
+                        </div>
+                    </form>
+                    <!-- Admin profile dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light rounded-pill dropdown-toggle px-3" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-astronaut me-1"></i> Alex Rivera
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#editProfileModal"><i class="fas fa-id-card me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-sliders-h me-2"></i>Preferences</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Stats row (gradient cards) -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3"><div class="card-stats"><i class="fas fa-layer-group fa-2x text-primary mb-2"></i><h3 class="mb-0 fw-bold">34</h3><span>Active Courses</span></div></div>
+            <div class="col-md-3"><div class="card-stats"><i class="fas fa-user-graduate fa-2x text-success mb-2"></i><h3 class="mb-0 fw-bold">1,280</h3><span>Enrolled Students</span></div></div>
+            <div class="col-md-3"><div class="card-stats"><i class="fas fa-chart-line fa-2x text-warning mb-2"></i><h3 class="mb-0 fw-bold">92%</h3><span>Completion Rate</span></div></div>
+            <div class="col-md-3"><div class="card-stats"><i class="fas fa-clock fa-2x text-info mb-2"></i><h3 class="mb-0 fw-bold">53</h3><span>Pending Tasks</span></div></div>
+        </div>
+
+        <!-- FILTER DROPDOWN at content area -->
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+            <h5 class="text-white"><i class="fas fa-filter me-2 text-info"></i>Data Filters</h5>
+            <div class="dropdown">
+                <button class="btn btn-outline-primary dropdown-toggle rounded-pill" type="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-sliders-h me-1"></i> Filter: All Courses
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Published</a></li>
+                    <li><a class="dropdown-item" href="#">Draft</a></li>
+                    <li><a class="dropdown-item" href="#">Category: Web Dev</a></li>
+                    <li><a class="dropdown-item" href="#">Category: AI/ML</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Data table + dropdown action (edit, delete, view) PER ITEM -->
+        <div class="form-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0"><i class="fas fa-rocket me-2"></i>Trending Courses</h5>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tambahKursusModal"><i class="fas fa-plus-circle me-1"></i> New Course</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr><th>ID</th><th>Course Title</th><th>Instructor</th><th>Status</th><th style="width:100px">Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>CRS01</td><td><i class="fab fa-react text-info me-2"></i>React Mastery</td><td>Dr. Stella Chen</td><td><span class="badge bg-success">Active</span></td>
+                        <td><div class="dropdown"><button class="btn btn-sm btn-secondary dropdown-toggle rounded-pill" data-bs-toggle="dropdown"><i class="fas fa-ellipsis-h"></i></button>
+                        <ul class="dropdown-menu"><li><a class="dropdown-item" href="#"><i class="fas fa-eye"></i> View</a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#editProfileModal"><i class="fas fa-edit"></i> Edit</a></li>
+                        <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-trash-alt"></i> Delete</a></li></ul></div></td></tr>
+                        <tr><td>CRS02</td><td><i class="fab fa-figma text-pink me-2"></i>UI/UX Design Flow</td><td>Maya Indigo</td><td><span class="badge bg-success">Active</span></td>
+                        <td><div class="dropdown"><button class="btn btn-sm btn-secondary dropdown-toggle rounded-pill" data-bs-toggle="dropdown"><i class="fas fa-ellipsis-h"></i></button>
+                        <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+                        <tr><td>CRS03</td><td><i class="fas fa-database text-warning me-2"></i>Data Science Bootcamp</td><td>Prof. Liam</td><td><span class="badge bg-warning">Draft</span></td>
+                        <td><div class="dropdown"><button class="btn btn-sm btn-secondary dropdown-toggle rounded-pill" data-bs-toggle="dropdown"><i class="fas fa-ellipsis-h"></i></button>
+                        <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">View</a></li><li><a class="dropdown-item" href="#">Edit</a></li><li><a class="dropdown-item text-danger" href="#">Delete</a></li></ul></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- DROPDOWN WITH FORM (Quick Settings) -->
+        <div class="form-section mb-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+                <h5><i class="fas fa-cog fa-spin me-2 text-warning"></i>Quick Actions Panel</h5>
+                <div class="dropdown">
+                    <button class="btn btn-outline-info dropdown-toggle rounded-pill" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-bolt"></i> Quick Settings
+                    </button>
+                    <div class="dropdown-menu p-3" style="min-width: 260px;">
+                        <form>
+                            <div class="mb-2 form-check">
+                                <input class="form-check-input" type="checkbox" id="emailNotif" checked>
+                                <label class="form-check-label text-white">Email notifications</label>
+                            </div>
+                            <div class="mb-2 form-check">
+                                <input class="form-check-input" type="checkbox" id="pushNotif">
+                                <label class="form-check-label text-white">Push reminders</label>
+                            </div>
+                            <label class="form-label small text-secondary">Theme</label>
+                            <select class="form-select form-select-sm mb-3">
+                                <option>Dark Nebula</option><option>Galactic Light</option>
+                            </select>
+                            <button class="btn btn-sm btn-primary w-100 rounded-pill">Save</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADVANCED SEARCH & FILTER FORM (text, range, select) -->
+        <div class="form-section">
+            <h5 class="mb-3"><i class="fas fa-search-plus me-2 text-info"></i>Advanced Search & Filters</h5>
+            <form>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold"><i class="fas fa-heading"></i> Course name</label>
+                        <input type="text" class="form-control" placeholder="e.g. Python, UX">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label"><i class="fas fa-list-ul"></i> Category</label>
+                        <select class="form-select"><option>All</option><option>Development</option><option>Design</option><option>Marketing</option></select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label"><i class="fas fa-star"></i> Difficulty (Range)</label>
+                        <input type="range" class="form-range" min="1" max="10" step="1" value="5">
+                        <div class="d-flex justify-content-between text-muted small"><span>Beginner</span><span>Expert</span></div>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100"><i class="fas fa-filter"></i> Apply</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- MODAL TAMBAH KURSUS (all input types: text, email, select, textarea, file, range, checkboxes, radio, input groups) -->
+        <div class="modal fade" id="tambahKursusModal" tabindex="-1">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header border-bottom-0"><h5 class="modal-title fw-bold"><i class="fas fa-plus-circle text-primary me-2"></i> Create New Course</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                    <div class="modal-body">
+                        <form id="newCourseForm">
+                            <div class="mb-3"><label><i class="fas fa-book-open me-2"></i>Course Title</label><div class="input-group"><span class="input-group-text"><i class="fas fa-pen-fancy"></i></span><input type="text" class="form-control" placeholder="Advanced Next.js" required></div></div>
+                            <div class="mb-3"><label><i class="fas fa-envelope"></i> Instructor Email</label><div class="input-group"><span class="input-group-text">@</span><input type="email" class="form-control" placeholder="teach@example.com"></div></div>
+                            <div class="mb-3"><label><i class="fas fa-tag"></i> Category</label><select class="form-select"><option>Web Dev</option><option>Data Science</option><option>Cloud</option></select></div>
+                            <div class="mb-3"><label><i class="fas fa-align-left"></i> Description</label><textarea class="form-control" rows="2" placeholder="Detailed description..."></textarea></div>
+                            <div class="mb-3"><label><i class="fas fa-image"></i> Thumbnail (File)</label><input type="file" class="form-control" accept="image/*"></div>
+                            <div class="mb-3"><label><i class="fas fa-chart-simple"></i> Difficulty slider (range)</label><input type="range" class="form-range" min="0" max="100" value="65"></div>
+                            <div class="mb-3"><label><i class="fas fa-check-circle"></i> Included features (Checkbox)</label><div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox"> Certificate</div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox"> 1-on-1 Mentorship</div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox"> Community Access</div></div></div>
+                            <div class="mb-3"><label><i class="fas fa-dollar-sign"></i> Pricing model (Radio)</label><div><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="priceRadio" checked> Free</div><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="priceRadio"> Premium</div></div></div>
+                            <div class="alert alert-dark bg-transparent border border-info text-info small">Validation state ready — hit submit to simulate.</div>
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill mt-2">➕ Launch Course</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDIT PROFILE MODAL (with validation states, input groups, file, radio) -->
+        <div class="modal fade" id="editProfileModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header"><h5 class="modal-title"><i class="fas fa-user-astronaut text-warning"></i> Edit Admin Profile</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="mb-3"><label>Full name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user"></i></span><input type="text" class="form-control is-valid" value="Alex Rivera"></div><div class="valid-feedback">Looks good!</div></div>
+                            <div class="mb-3"><label>Email address</label><div class="input-group"><span class="input-group-text"><i class="fas fa-at"></i></span><input type="email" class="form-control" value="alex@courseflow.io"></div></div>
+                            <div class="mb-3"><label>Role (Select)</label><select class="form-select"><option>Super Admin</option><option>Course Manager</option><option>Instructor</option></select></div>
+                            <div class="mb-3"><label>Bio (textarea)</label><textarea class="form-control" rows="2">Leading innovation in e-learning with a modern vibe 🚀</textarea></div>
+                            <div class="mb-3"><label>Profile picture (file)</label><input type="file" class="form-control"></div>
+                            <div class="mb-3"><label>Notification preferences</label><div class="form-check"><input class="form-check-input" type="checkbox" checked> Receive updates</div><div class="form-check"><input class="form-check-input" type="radio" name="notifyRadio"> Instant alerts</div><div class="form-check"><input class="form-check-input" type="radio" name="notifyRadio" checked> Daily digest</div></div>
+                            <button type="submit" class="btn btn-gradient w-100 btn-primary rounded-pill">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer><i class="fas fa-crown me-1 text-warning"></i> CourseFlow Neo Admin — gradient dashboard with complete component set</footer>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // sidebar active simulation
+    document.querySelectorAll('.sidebar .list-group-item').forEach(el => {
+        el.addEventListener('click', function(e) {
+            document.querySelectorAll('.sidebar .list-group-item').forEach(i => i.classList.remove('active-custom'));
+            this.classList.add('active-custom');
+            e.preventDefault();
+        });
+    });
+    // new course form validation simulation (cool alert)
+    const courseForm = document.getElementById('newCourseForm');
+    if(courseForm) {
+        courseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const titleInput = courseForm.querySelector('input[type="text"]');
+            if(titleInput.value.trim() === "") {
+                titleInput.classList.add('is-invalid');
+                alert("❌ Course title required (validation demo)");
+            } else {
+                titleInput.classList.remove('is-invalid');
+                titleInput.classList.add('is-valid');
+                alert("✅ New course created! (simulated)");
+                const modal = bootstrap.Modal.getInstance(document.getElementById('tambahKursusModal'));
+                if(modal) modal.hide();
+                courseForm.reset();
+            }
+        });
+    }
+    // small range preview effect
+    const rangeSliders = document.querySelectorAll('input[type="range"]');
+    rangeSliders.forEach(slider => {
+        slider.addEventListener('input', function() {
+            // just for interactive feel
+            console.log(`Range value: ${this.value}`);
+        });
+    });
+</script>
+</body>
+</html>
